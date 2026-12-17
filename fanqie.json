@@ -16,7 +16,7 @@
     "loginUrl": "function fqToast(m){ try{ java.longToast(m); }catch(e){ try{ java.toast(m); }catch(e2){} } }\nfunction fqLogin(){\n  try { java.startBrowserAwait('https://fanqienovel.com/', '登录番茄小说'); }\n  catch(e){ fqToast('打开登录页失败：' + e); return; }\n  fqCheck();\n}\nfunction fqCheck(){\n  var sid = '';\n  try { sid = String(cookie.getKey('fanqienovel.com', 'sessionid') || ''); } catch(e){}\n  if (!sid) { fqToast('未检测到登录态。请点「登录番茄账号」，在官网页面完成登录后再试。'); return; }\n  try {\n    var r = java.ajax('https://fanqienovel.com/api/user/info/v2,' + JSON.stringify({method:'GET', headers:{'Cookie':'sessionid=' + sid}}));\n    var d = JSON.parse(r).data || {};\n    var nm = d.name || d.userName || d.nickname || '';\n    if (nm) fqToast('已登录番茄账号：' + nm);\n    else fqToast('已获取登录凭证（sessionid），账号信息接口未返回昵称，登录应已生效，可打开一本锁定章节验证。');\n  } catch(e){ fqToast('已获取 sessionid，但校验请求失败：' + e); }\n}\nfunction fqLogout(){\n  try { cookie.removeCookie('fanqienovel.com'); } catch(e){}\n  fqToast('已清除番茄登录 Cookie。');\n}",
     "lastUpdateTime": 1797526349904,
     "searchUrl": "https://api.fanqiesdk.com/api/novel/channel/homepage/search/search/v1/?q={{key}}&offset={{ (page - 1) * 10 }}&enterfrom_aid=&enter_from=inner_search&app_name=news_article&version_name=7.0.8&app_version=7.0.8&channel=tt_huawei2019_yz&version_code=708&device_platform=android&parent_enterfrom=novel_list&novel_host=&aid=13&scm_version=1.0.0.4112&device_type=25053RT47C&device_brand=Redmi&language=zh&os_api=35&os_version=15&openudid=0123456789abcdef&update_version_code=70899&plugin=0&tma_jssdk_version=1.10.0.0&rom_version=miui__os2.0.209.0.volcnxm",
-    "bookSourceComment": "番茄小说源阅版（网页通道）2026-12-18 v1.3\n【v1.3】按源阅原生导出书源的结构重做（字段集与在用番茄源完全一致），修复导入不显示。\n走番茄官网通道：搜索用番茄搜索接口，详情/目录/正文走官网，正文内置字体映射本地解码。\n登录：书源登录页点「🍅登录番茄账号」打开官网登录（扫码/短信），登录态自动保存；新章登录后解锁，免费全文可读。\n付费出版书的付费章节官网仅提供试读，任何书源都绕不过购买。",
+    "bookSourceComment": "番茄小说源阅版（网页通道）2026-12-18 v1.4\n【v1.4】书源网址改用全局唯一标识串（与番茄域名完全无关），排除源阅按域名判重导致新源被吞的可能。\n走番茄官网通道：搜索用番茄搜索接口，详情/目录/正文走官网，正文内置字体映射本地解码。\n登录：书源登录页点「🍅登录番茄账号」打开官网登录（扫码/短信），登录态自动保存；新章登录后解锁，免费全文可读。\n付费出版书的付费章节官网仅提供试读，任何书源都绕不过购买。",
     "ruleToc": {
       "chapterList": "@js:(function(){var d=FQ_parseJson(result);var vols=(d.data&&d.data.chapterListWithVolume)||[];var out=[];var lastVol='';for(var v=0;v<vols.length;v++){var chs=vols[v]||[];for(var i=0;i<chs.length;i++){var c=chs[i];var vn=c.volume_name||'';if(vn&&vn!==lastVol){lastVol=vn;out.push(JSON.stringify({title:vn,chapterUrl:'',isVolume:true,isVip:false}));}out.push(JSON.stringify({title:c.title||'',chapterUrl:'https://fanqienovel.com/reader/'+c.itemId,isVolume:false,isVip:(c.needPay==1||c.isPaidPublication===true)}));}}return out;})()",
       "chapterName": "$.title",
@@ -59,6 +59,6 @@
       "tocUrl": "$.tocUrl",
       "wordCount": "$.wordCount"
     },
-    "bookSourceUrl": "https://fanqienovel.com##网页版"
+    "bookSourceUrl": "yuanyue-fanqie-web-zhk8vip"
   }
 ]
